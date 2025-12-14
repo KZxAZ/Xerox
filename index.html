@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MyShop - Premium Products Online" />
+  <title> Xerox | Premium Products</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light">
+  <nav class="navbar">
+    <div class="container nav-grid">
+      <!-- logo (clickable) -->
+      <a href="/" id="homeLink" class="logo" onclick="goHome(event)">✨ Xerox</a>
+
+      <!-- compact search in navbar -->
+      <div class="nav-search" role="search">
+        <input id="navSearch" class="nav-search-input" type="search" placeholder="Search products..." aria-label="Search products">
+        <button class="nav-search-btn" aria-label="Search" onclick="navSearchAction()">🔍</button>
+      </div>
+
+      <!-- main links (desktop) -->
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#checkout">Cart</a></li>
+      </ul>
+
+      <!-- icons: wishlist, cart, user + mobile toggle -->
+      <div class="nav-icons">
+        <button id="wishlistBtn" class="icon-btn" title="Wishlist" onclick="switchTab('wishlist')">❤️ <span class="badge" id="wishlistBadge">0</span></button>
+        <button id="cartBtn" class="icon-btn" title="Cart" onclick="switchTab('cart')">🛒 <span class="badge" id="cartBadge">0</span></button>
+
+        <div class="avatar-wrap">
+          <button id="userBtn" class="avatar-btn" aria-haspopup="true" aria-expanded="false" title="Account">
+            <span class="avatar-initials">MS</span>
+          </button>
+          <div id="userMenu" class="user-menu" role="menu" aria-hidden="true">
+            <a href="#profile">Profile</a>
+            <a href="#orders">Orders</a>
+            <a href="#contact">Support</a>
+          </div>
+        </div>
+
+        <button id="mobileToggle" class="mobile-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+
+    <!-- mobile menu (hidden on desktop) -->
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="#home" onclick="toggleMobileMenu()">Home</a>
+      <a href="#products" onclick="toggleMobileMenu()">Products</a>
+      <a href="#checkout" onclick="toggleMobileMenu()">Cart</a>
+    </div>
+  </nav>
+
+  <header id="home" class="hero">
+    <div class="container">
+      <h1>Welcome to MyShop</h1>
+      <p>Discover premium products at competitive prices</p>
+      <button class="btn-primary btn-hero" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+    </div>
+  </header>
+
+  <section id="products" class="section">
+    <div class="container">
+      <div class="products-header">
+        <h2>Featured Blazers</h2>
+        <div class="filters-controls">
+          <input type="text" id="searchInput" class="search-box" placeholder="Search products...">
+          <select id="categoryFilter" class="filter-select">
+            <option value="">All Categories</option>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="home">Home & Garden</option>
+          </select>
+          <select id="sortBy" class="filter-select">
+            <option value="">Sort By</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Products will be loaded here dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <section id="checkout" class="section">
+    <div class="container">
+      <h2>Shopping Cart</h2>
+      
+      <!-- Tabs for Cart/Wishlist -->
+      <div class="cart-tabs">
+        <button class="tab-btn active" onclick="switchTab('cart')">🛒 Cart</button>
+        <button class="tab-btn" onclick="switchTab('wishlist')">❤️ Wishlist</button>
+      </div>
+
+      <!-- Cart View -->
+      <div id="cartView" class="tab-content active">
+        <div class="checkout-content">
+          <div class="cart-items">
+            <h3>Items in Cart</h3>
+            <div id="cartList" class="cart-list">
+              <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-actions">
+              <button class="btn-secondary" onclick="continueShopping()">Continue Shopping</button>
+              <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+            </div>
+          </div>
+
+          <div class="checkout-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-details">
+              <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>$<span id="subtotal">0.00</span></span>
+              </div>
+              <div class="summary-row">
+                <span>Tax (10%):</span>
+                <span>$<span id="tax">0.00</span></span>
+              </div>
+              <div class="summary-row">
+                <span>Shipping:</span>
+                <span id="shippingCost">Free</span>
+              </div>
+              <div class="coupon-section">
+                <input type="text" id="couponCode" placeholder="Enter coupon code" class="coupon-input">
+                <button class="btn-secondary" onclick="applyCoupon()">Apply</button>
+              </div>
+              <div class="summary-row discount">
+                <span>Discount:</span>
+                <span>-$<span id="discount">0.00</span></span>
+              </div>
+              <div class="summary-row total">
+                <span class="summary-label">Total:</span>
+                <span class="summary-price">$<span id="total">0.00</span></span>
+              </div>
+            </div>
+            <button class="btn-primary btn-lg" onclick="proceedCheckout()">Proceed to Checkout</button>
+            <div class="payment-methods">
+              <p>Secure Payment Methods:</p>
+              <div class="payment-icons">
+                <span>💳</span>
+                <span>🏦</span>
+                <span>📱</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wishlist View -->
+      <div id="wishlistView" class="tab-content">
+        <div class="wishlist-container">
+          <h3>My Wishlist</h3>
+          <div id="wishlistList" class="wishlist-grid">
+            <p class="empty-cart">Your wishlist is empty</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Complete Your Order</h2>
+      <div id="orderStatus" class="order-status">Not started</div> <!-- new status area -->
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="form-section">
+          <h3>Shipping Address</h3>
+          <input type="text" placeholder="Full Name" required class="form-input">
+          <input type="email" placeholder="Email Address" required class="form-input">
+          <input type="text" placeholder="Street Address" required class="form-input">
+          <div class="form-row">
+            <input type="text" placeholder="City" required class="form-input">
+            <input type="text" placeholder="ZIP Code" required class="form-input">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Payment Method</h3>
+          <label class="radio-option">
+            <input type="radio" name="payment" value="card" checked>
+            <span>Credit/Debit Card</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="payment" value="paypal">
+            <span>PayPal</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="payment" value="bank">
+            <span>Bank Transfer</span>
+          </label>
+        </div>
+
+        <div class="order-summary-modal">
+          <p>Order Total: <strong>$<span id="modalTotal">0.00</span></strong></p>
+        </div>
+
+        <button type="submit" class="btn-primary btn-lg">Place Order</button>
+        <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About Xerox</h4>
+          <p>Premium blazers and apparel delivered to your door</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#checkout">Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>Email: xerox@gmail.com</p>
+          <p>Phone: 01312345678</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Xerox. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
